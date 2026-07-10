@@ -1,0 +1,68 @@
+{
+  "name": "n8n-nodes-convertintomp4",
+  "version": "0.1.0",
+  "description": "n8n community node for ConvertIntoMP4 \u2014 convert video, audio, image, document, ebook and archive files (270+ formats) via the ConvertIntoMP4 API",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "file conversion",
+    "convert",
+    "video converter",
+    "audio converter",
+    "image converter",
+    "document converter",
+    "mp4",
+    "mp3",
+    "pdf",
+    "ffmpeg",
+    "convertintomp4"
+  ],
+  "license": "MIT",
+  "homepage": "https://convertintomp4.com/api-docs",
+  "author": {
+    "name": "ConvertIntoMP4",
+    "email": "support@convertintomp4.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/reach-up/n8n-nodes-convertintomp4.git"
+  },
+  "engines": {
+    "node": ">=18.10"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs');fs.mkdirSync('dist/nodes/ConvertIntoMp4',{recursive:true});fs.copyFileSync('nodes/ConvertIntoMp4/convertintomp4.svg','dist/nodes/ConvertIntoMp4/convertintomp4.svg')\"",
+    "dev": "tsc --watch",
+    "check-types": "tsc --noEmit",
+    "prepack": "npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ConvertIntoMp4Api.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/ConvertIntoMp4/ConvertIntoMp4.node.js"
+    ]
+  },
+  "dependencies": {
+    "form-data": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.3.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/reach-up/n8n-nodes-convertintomp4/issues"
+  }
+}
