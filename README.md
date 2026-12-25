@@ -1,6 +1,6 @@
 # n8n-nodes-convertintomp4
 
-An [n8n](https://n8n.io) community node for [ConvertIntoMP4](https://convertintomp4.com) — a file conversion API supporting 270+ formats across video, audio, image, document, ebook, archive and font files.
+An [n8n](https://n8n.io) community node for [ConvertIntoMP4](https://convertintomp4.com), a file conversion API supporting 270+ formats across video, audio, image, document, ebook, archive and font files.
 
 - Website: <https://convertintomp4.com>
 - API documentation: <https://convertintomp4.com/api-docs>
@@ -37,10 +37,10 @@ Restart n8n afterwards.
 
 Converts a file to a target format. Two input sources:
 
-- **Binary File** — uploads binary data from a previous node (`POST /v1/convert`, multipart).
-- **URL** — the API downloads the source file from a public URL (`POST /v1/import/url`).
+- **Binary File**: uploads binary data from a previous node (`POST /v1/convert`, multipart).
+- **URL**: the API downloads the source file from a public URL (`POST /v1/import/url`).
 
-Set **Target Format** to the desired output extension — common options: `mp4`, `webm`, `mov`, `mkv`, `gif`, `mp3`, `wav`, `m4a`, `flac`, `jpg`, `png`, `webp`, `avif`, `pdf`, `docx`, `xlsx`, `epub`, `zip`. The full format matrix is on the [API docs](https://convertintomp4.com/api-docs).
+Set **Target Format** to the desired output extension. Common options: `mp4`, `webm`, `mov`, `mkv`, `gif`, `mp3`, `wav`, `m4a`, `flac`, `jpg`, `png`, `webp`, `avif`, `pdf`, `docx`, `xlsx`, `epub`, `zip`. The full format matrix is on the [API docs](https://convertintomp4.com/api-docs).
 
 Optional conversion settings: quality, resolution, CRF, encoder preset, video/audio bitrate, image quality, width/height, FPS, and engine pinning.
 
@@ -58,9 +58,9 @@ Turn meeting or podcast videos into audio files ([MP4 to MP3](https://convertint
 
 1. Any node that outputs binary data (e.g. **Read/Write Files from Disk**, **HTTP Request**, **Google Drive**).
 2. **ConvertIntoMP4** → Operation: *Convert File*, Input Source: *Binary File*, Target Format: `mp3`.
-3. The node waits for completion and returns `downloadUrl` — feed it into an **HTTP Request** node (no auth needed, the job ID acts as the access token) to fetch the audio, or store the URL.
+3. The node waits for completion and returns `downloadUrl`. Feed it into an **HTTP Request** node (no auth needed, the job ID acts as the access token) to fetch the audio, or store the URL.
 
-### 2. Convert a file from a URL — no upload step
+### 2. Convert a file from a URL, no upload step
 
 Convert iPhone footage hosted anywhere to web-friendly MP4 ([MOV to MP4](https://convertintomp4.com/mov-to-mp4)):
 
@@ -72,14 +72,14 @@ Convert iPhone footage hosted anywhere to web-friendly MP4 ([MOV to MP4](https:/
 
 For long videos (e.g. [MP4 to GIF](https://convertintomp4.com/mp4-to-gif) of a large screen recording), don't block the workflow:
 
-1. **ConvertIntoMP4** → *Convert File* with **Wait for Completion** disabled — returns `jobId` immediately.
+1. **ConvertIntoMP4** → *Convert File* with **Wait for Completion** disabled: it returns `jobId` immediately.
 2. Continue with other work, or add a **Wait** node.
-3. **ConvertIntoMP4** → *Get Job Status* with `{{ $json.jobId }}` — loop until `status` is `completed`, then use `downloadUrl`.
+3. **ConvertIntoMP4** → *Get Job Status* with `{{ $json.jobId }}`: loop until `status` is `completed`, then use `downloadUrl`.
 
 ## Notes
 
-- Converted files are kept for a limited retention window (shown in the job status/download responses) and then auto-deleted — download the output promptly or export it from your workflow.
-- Usage quotas and rate limits depend on your ConvertIntoMP4 plan — see the [API docs](https://convertintomp4.com/api-docs).
+- Converted files are kept for a limited retention window (shown in the job status/download responses) and then deleted automatically. Download the output promptly or export it from your workflow.
+- Usage quotas and rate limits depend on your ConvertIntoMP4 plan. See the [API docs](https://convertintomp4.com/api-docs).
 - Popular conversion pages: [MP4 to MP3](https://convertintomp4.com/mp4-to-mp3), [MOV to MP4](https://convertintomp4.com/mov-to-mp4), [MP4 to GIF](https://convertintomp4.com/mp4-to-gif).
 - Measured conversion performance: [benchmark reports](https://convertintomp4.com/reports/benchmarks).
 
